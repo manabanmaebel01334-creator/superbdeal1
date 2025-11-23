@@ -1,0 +1,180 @@
+/*
+ * Global Stylesheet (styles.css)
+ *
+ * This file defines the core CyberCorp theme using CSS variables
+ * for easy, consistent application across all dashboard pages.
+ */
+
+/* ==========================================================
+   1. CSS VARIABLES (Global Color/Theme Definitions)
+   ========================================================== */
+
+:root {
+    /* Light Theme Variables */
+    --bg-main: #f0f2f5;           /* background-light */
+    --bg-card: #ffffff;           /* card-light */
+    --text-main: #24292f;         /* text-light */
+    --text-secondary: #57606a;    /* text-secondary-light */
+    --border-color: #d0d7de;      /* border-light */
+    --primary-color: #00e5ff;     /* primary */
+    --primary-glow: 0 0 10px 2px rgba(0, 229, 255, 0.5);
+}
+
+/* Dark Mode Overrides (Applied when the 'dark' class is present on the <html> tag) */
+.dark {
+    --bg-main: #0d1117;           /* background-dark */
+    --bg-card: #161b22;           /* card-dark */
+    --text-main: #c9d1d9;         /* text-dark */
+    --text-secondary: #8b949e;    /* text-secondary-dark */
+    --border-color: #30363d;      /* border-dark */
+    /* Primary color remains the same for effect */
+}
+
+
+/* ==========================================================
+   2. GLOBAL BASE STYLES
+   ========================================================== */
+
+.dashboard-body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Roboto', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Typography/Headings */
+.font-display {
+    font-family: 'Orbitron', sans-serif;
+}
+
+.main-title {
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700;
+    color: var(--text-main);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.section-title {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 700;
+    color: var(--text-main);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Utility Text Colors (Replaced Tailwind color classes) */
+.text-primary {
+    color: var(--primary-color);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+
+/* ==========================================================
+   3. STRUCTURAL COMPONENTS (Sidebar, Header, Cards)
+   ========================================================== */
+
+/* Sidebar Layout */
+.sidebar-layout {
+    width: 16rem; /* w-64 */
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Sidebar Navigation Links */
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    color: var(--text-secondary);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background-color: #e5e7eb; /* Light hover */
+}
+
+.dark .nav-link:hover {
+    background-color: #1f2937; /* Dark hover (gray-800) */
+}
+
+/* Active Navigation Link */
+.active-link {
+    color: white !important; /* Ensure high contrast */
+    background-color: rgba(0, 229, 255, 0.2); /* primary/20 */
+    border-right: 4px solid var(--primary-color);
+}
+
+/* Header Bar */
+.header-bar {
+    background-color: var(--bg-card);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Card Component (Main reusable container) */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+/* Stat Card specific styling */
+.stat-card {
+    padding: 1.5rem;
+}
+
+.stat-card:hover {
+    box-shadow: var(--primary-glow);
+}
+
+.icon-container {
+    padding: 0.75rem;
+    background-color: rgba(0, 229, 255, 0.2); /* primary/20 */
+    border-radius: 9999px;
+}
+
+
+/* ==========================================================
+   4. INTERACTIVE ELEMENTS (Buttons and Tables)
+   ========================================================== */
+
+/* Primary Button Styling (Global for high-priority actions) */
+.primary-button {
+    font-family: 'Orbitron', sans-serif;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 0.375rem;
+    box-shadow: var(--primary-glow);
+    transition: all 0.3s;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-color);
+    color: black; /* Text becomes black on primary hover */
+    box-shadow: 0 0 15px 5px rgba(0, 229, 255, 0.7); /* Custom hover glow */
+}
+
+/* Table Specific Styles */
+.table-container {
+    overflow-x: auto;
+}
+
+.table-container thead {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-header {
+    padding: 1rem;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-color);
+}
